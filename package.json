@@ -1,0 +1,57 @@
+{
+  "name": "java-smart-indent",
+  "displayName": "Java Smart Indent",
+  "description": "Eclipse JDT-style bracket-aware auto-indentation for Java in VS Code",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onLanguage:java"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "keybindings": [
+      {
+        "command": "javaSmartIndent.enter",
+        "key": "enter",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == java && !suggestWidgetVisible && !inSnippetMode && !editorHasMultipleSelections"
+      },
+      {
+        "command": "javaSmartIndent.closingBrace",
+        "key": "shift+]",
+        "mac": "shift+]",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == java && !suggestWidgetVisible && !inSnippetMode && !editorHasMultipleSelections"
+      }
+    ],
+    "configuration": {
+      "title": "Java Smart Indent",
+      "properties": {
+        "javaSmartIndent.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Eclipse JDT-style smart indentation for Java"
+        },
+        "javaSmartIndent.autoCloseBrace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically insert closing brace when opening brace is unclosed"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "package": "npm run bundle && vsce package",
+    "vscode:prepublish": "npm run bundle"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.0.0"
+  }
+}
